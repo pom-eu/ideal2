@@ -8,7 +8,7 @@ readonly class Transaction
 {
     public function __construct(
         private string $transactionId,
-        private DateTime $expire,
+        private ?DateTime $expire,
         private string $redirectUrl,
     )
     {
@@ -23,9 +23,9 @@ readonly class Transaction
     }
 
     /**
-     * @return DateTime
+     * @return DateTime|null
      */
-    public function getExpire(): DateTime
+    public function getExpire(): ?DateTime
     {
         return $this->expire;
     }
@@ -40,9 +40,11 @@ readonly class Transaction
 
     public static function fromArray(array $data): self
     {
+        $expiryTimestamp = $data['CommonPaymentData']['ExpiryDateTimestamp'] ?? null;
+
         return new self(
             $data['CommonPaymentData']['PaymentId'],
-            new DateTime($data['CommonPaymentData']['ExpiryDateTimestamp']),
+            $expiryTimestamp !== null ? new DateTime($expiryTimestamp) : null,
             $data['Links']['RedirectUrl']['Href'],
         );
     }
