@@ -16,7 +16,6 @@ readonly class Config
      * @param string $merchantCertificate
      * @param string $merchantKey
      * @param string $merchantPassphrase
-     * @param string $acquirerCertificate
      * @param BankInterface $bank
      * @param string $notificationUrl
      * @param CacheInterface $cache
@@ -28,7 +27,6 @@ readonly class Config
         private string $merchantCertificate,
         private string $merchantKey,
         private string $merchantPassphrase,
-        private string $acquirerCertificate,
         private BankInterface $bank,
         private string $notificationUrl,
         private CacheInterface $cache,
@@ -48,14 +46,6 @@ readonly class Config
     public function getMerchantKey(): string
     {
         return $this->merchantKey;
-    }
-
-    /**
-     * @return string
-     */
-    public function getAcquirerCertificate(): string
-    {
-        return $this->acquirerCertificate;
     }
 
     /**

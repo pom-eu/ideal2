@@ -129,7 +129,6 @@ $config = new Config(
     merchantCertificate: file_get_contents('/path/to/merchant-cert.pem'),
     merchantKey: file_get_contents('/path/to/merchant-key.pem'),
     merchantPassphrase: 'passphrase',
-    acquirerCertificate: file_get_contents('/path/to/acquirer-cert.pem'),
     bank: BankFactory::bankFromString('abn'),
     notificationUrl: 'https://example.com/webhook',
     cache: $yourPsr16Cache,
@@ -166,8 +165,14 @@ $status->getTransactionIdentifier();  // your original transaction ID
 
 ### Verifying Webhook Callbacks
 
+Signature verification requires the acquirer certificate. Currently only Rabobank sends signed webhook notifications. The verifier is standalone and does not require an `iDEAL` instance or an access token.
+
 ```php
-$isValid = $ideal->verifyCallbackResponse(
+use POM\iDEAL\Worldline\CallbackVerifier;
+
+$verifier = new CallbackVerifier(file_get_contents('/path/to/acquirer-cert.pem'));
+
+$isValid = $verifier->verify(
     callbackResponse: file_get_contents('php://input'),
 );
 ```
